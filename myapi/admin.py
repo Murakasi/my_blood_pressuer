@@ -5,7 +5,7 @@ from mysite.models import MyNote, TimeOfDay
 
 @admin.register(MyNote)
 class MyNoteAdmin(admin.ModelAdmin):
-    list_display = ['systolic_pressure', 'diastolic_pressure', 'pulse_rate', 'created_at', 'updated_at']
+    list_display = ['systolic_pressure', 'diastolic_pressure', 'pulse_rate', 'time_of_day', 'checkin_date','created_at', 'updated_at']
     list_per_page = 20
     list_filter = ['systolic_pressure', "diastolic_pressure", 'pulse_rate', 'created_at']
     search_fields = ['created_at', 'checkin_date']

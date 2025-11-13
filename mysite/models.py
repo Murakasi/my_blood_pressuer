@@ -12,6 +12,10 @@ class TimeOfDay(models.Model):
             self.slug = slugify(self.title.lower())
         super().save(*args, **kwargs)
         
+    def __str__(self):
+        return self.title
+    
+        
     class Meta:
         db_table = "timeofday"
 
@@ -28,7 +32,7 @@ class MyNote(models.Model):
         return f"BP => {self.systolic_pressure} / {self.diastolic_pressure} {self.pulse_rate} pr"
     
     def clean(self):
-        if self.checkin_date > timezone.now:
+        if self.checkin_date > timezone.now().date():
             raise ValidationError("Дата заміру не може бути в майбутньому.")
         return super().clean()
     class Meta:
